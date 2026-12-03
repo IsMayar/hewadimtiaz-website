@@ -4,6 +4,8 @@ import Container from '@/components/shared/Container'
 import SectionHeading from '@/components/shared/SectionHeading'
 import { company, gallery, services } from '@/config/company'
 
+import { serviceDetails } from '@/features/services/service-data'
+
 const icons = [Route, Building2, HardHat, Wrench, Landmark, Truck]
 const credentials = [
   { label: 'Established', value: '2019' },
@@ -55,7 +57,7 @@ export default function HomePage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service, index) => {
               const Icon = icons[index]
-              return <div key={service} className="rounded-xl border border-slate-200 bg-white p-7"><div className="mb-5 inline-flex rounded-lg bg-amber-100 p-3 text-amber-900"><Icon aria-hidden="true" size={25} /></div><h3 className="text-lg font-semibold">{service}</h3><Link to="/services" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-amber-800 hover:underline" aria-label={`Explore ${service}`}>Explore services <ArrowRight size={15} /></Link></div>
+              return <div key={service} className="rounded-xl border border-slate-200 bg-white p-7"><div className="mb-5 inline-flex rounded-lg bg-amber-100 p-3 text-amber-900"><Icon aria-hidden="true" size={25} /></div><h3 className="text-lg font-semibold">{service}</h3><Link to={`/services/${serviceDetails[index].slug}`} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-amber-800 hover:underline" aria-label={`Explore ${service}`}>Learn more <ArrowRight size={15} /></Link></div>
             })}
           </div>
         </Container>
