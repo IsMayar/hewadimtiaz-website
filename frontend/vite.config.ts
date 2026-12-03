@@ -8,6 +8,8 @@ export default defineConfig({
     apply: "serve",
   },
 
+  server: { proxy: { "/api": "http://localhost:5000" } },
+
   plugins: [react(), tailwindcss()],
 
   resolve: {

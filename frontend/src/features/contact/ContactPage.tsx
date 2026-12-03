@@ -3,7 +3,7 @@ import PageHeader from '@/components/shared/PageHeader'
 import Container from '@/components/shared/Container'
 import { company, services } from '@/config/company'
 
-const fieldClass = 'mt-2 w-full rounded-md border border-slate-300 bg-white px-3 py-3 text-sm'
+import ContactForm from './ContactForm'
 const mapQuery = encodeURIComponent(company.address)
 
 export default function ContactPage() {
@@ -14,25 +14,7 @@ export default function ContactPage() {
       <PageHeader title="Contact us" description="Get in touch to discuss your construction and infrastructure requirements." />
       <Container>
         <div className="grid gap-8 pb-12 lg:grid-cols-[2fr_1fr]">
-          <section className="rounded-xl border p-6 sm:p-8">
-            <h2 className="text-2xl font-bold">Project inquiry</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-600">Complete the fields to prepare an email in your email application. Online submission is not enabled yet.</p>
-            <form className="mt-6 space-y-5" onSubmit={event => {
-              event.preventDefault()
-              const data = new FormData(event.currentTarget)
-              const subject = encodeURIComponent('Project inquiry: ' + String(data.get('service') || 'General inquiry'))
-              const body = encodeURIComponent(['Name: ' + data.get('name'), 'Email: ' + data.get('email'), 'Service: ' + data.get('service'), '', String(data.get('message'))].join('\n'))
-              window.location.href = `mailto:${company.email}?subject=${subject}&body=${body}`
-            }}>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <label className="text-sm font-medium">Full name<input name="name" autoComplete="name" required maxLength={100} className={fieldClass} /></label>
-                <label className="text-sm font-medium">Email address<input name="email" type="email" autoComplete="email" required maxLength={200} className={fieldClass} /></label>
-              </div>
-              <label className="block text-sm font-medium">Service<select name="service" defaultValue={selected} className={fieldClass}><option value="">General inquiry</option>{services.map(service => <option key={service}>{service}</option>)}</select></label>
-              <label className="block text-sm font-medium">Project details<textarea name="message" required maxLength={1500} rows={5} className={fieldClass} /></label>
-              <button type="submit" className="brand-button">Open email application</button>
-            </form>
-          </section>
+          <ContactForm key={selected} selected={selected} />
           <aside className="space-y-5">
             <section className="space-y-4 rounded-xl bg-slate-50 p-6">
               <h2 className="text-xl font-bold">Contact information</h2>
