@@ -1,3 +1,6 @@
+import Process from '@/components/shared/Process'
+import InquiryBanner from '@/components/shared/InquiryBanner'
+import Reveal from '@/components/shared/Reveal'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, Building2, HardHat, Landmark, Route, Truck, Wrench } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -23,9 +26,9 @@ export default function HomePage() {
         <img src={gallery[2].src} srcSet={gallery[2].srcSet} sizes="100vw" decoding="async" alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r rtl:bg-gradient-to-l from-slate-950 via-slate-950/85 to-slate-950/35" />
         <Container>
-          <div className="max-w-3xl py-24 sm:py-32 lg:py-40">
+          <div className="hero-enter max-w-3xl py-24 sm:py-32 lg:py-40">
             <p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-amber-300">{t("Construction & infrastructure · Afghanistan")}</p>
-            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-6xl">{t("Building roads.")} <span className="text-amber-300">{t("Connecting communities.")}</span></h1>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-7xl">{t("Building roads.")} <span className="text-amber-300">{t("Connecting communities.")}</span></h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-200">{t(company.fullName)} {t('provides civil engineering, road construction and infrastructure services across Afghanistan.')}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link to="/contact" className="brand-button">{t("Discuss your project")} <ArrowRight size={18} /></Link>
@@ -43,25 +46,25 @@ export default function HomePage() {
       </section>
       <section className="py-16 sm:py-24">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <Reveal className="grid items-center gap-12 lg:grid-cols-2">
             <img src={gallery[0].src} srcSet={gallery[0].srcSet} sizes="(min-width: 1024px) 50vw, 100vw" decoding="async" alt={t(gallery[0].alt)} loading="lazy" width={gallery[0].width} height={gallery[0].height} className="aspect-[4/3] w-full rounded-xl object-cover" />
             <div>
               <SectionHeading eyebrow={t("About us")} title={t("Engineering infrastructure across Afghanistan")} description={t("Established on 1 January 2019, Hewad Imtiaz works in construction, road building and civil engineering.")} />
               <div className="mb-6 border-s-4 border-amber-400 ps-4"><p className="font-semibold">{t(company.leader)}</p><p className="text-sm text-slate-600">{t("CEO & President")}</p></div>
               <Link to="/about" className="inline-flex items-center gap-2 font-semibold text-amber-800 hover:underline">{t("Learn about our company")} <ArrowRight size={17} /></Link>
             </div>
-          </div>
+          </Reveal>
         </Container>
       </section>
       <section className="bg-slate-50 py-16 sm:py-24">
         <Container>
           <SectionHeading eyebrow={t("What we do")} title={t("Our services")} description={t("Explore our construction, engineering and infrastructure capabilities.")} />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service, index) => {
               const Icon = icons[index]
-              return <div key={service} className="rounded-xl border border-slate-200 bg-white p-7"><div className="mb-5 inline-flex rounded-lg bg-amber-100 p-3 text-amber-900"><Icon aria-hidden="true" size={25} /></div><h3 className="text-lg font-semibold">{t(service)}</h3><Link to={`/services/${serviceDetails[index].slug}`} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-amber-800 hover:underline" aria-label={`${t("Explore services")}: ${t(service)}`}>{t("Learn more")} <ArrowRight size={15} /></Link></div>
+              return <div key={service} className="editorial-card p-7"><div className="mb-5 inline-flex rounded-lg bg-amber-100 p-3 text-amber-900"><Icon aria-hidden="true" size={25} /></div><h3 className="text-xl font-bold">{t(service)}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{t(serviceDetails[index].description)}</p><Link to={`/services/${serviceDetails[index].slug}`} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-amber-800 hover:underline" aria-label={`${t("Explore services")}: ${t(service)}`}>{t("Learn more")} <ArrowRight size={15} /></Link></div>
             })}
-          </div>
+          </Reveal>
         </Container>
       </section>
       <section className="py-16 sm:py-24">
@@ -73,14 +76,8 @@ export default function HomePage() {
           <Link to="/gallery" className="mt-8 inline-flex items-center gap-2 font-semibold text-amber-800 hover:underline">{t("View all photographs")} <ArrowRight size={17} /></Link>
         </Container>
       </section>
-      <section className="bg-amber-400 py-12 text-slate-950">
-        <Container>
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div><h2 className="text-3xl font-bold tracking-tight">{t("Have a construction project in mind?")}</h2><p className="mt-2">{t("Contact our team to discuss your requirements.")}</p></div>
-            <Link to="/contact" className="inline-flex items-center gap-2 rounded-md bg-slate-950 px-6 py-3 font-semibold text-white hover:bg-slate-800">{t("Contact us")} <ArrowRight size={18} /></Link>
-          </div>
-        </Container>
-      </section>
+      <Process />
+      <InquiryBanner />
     </>
   )
 }
