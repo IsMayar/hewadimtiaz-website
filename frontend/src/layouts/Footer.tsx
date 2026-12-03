@@ -21,7 +21,7 @@ export default function Footer() {
           </div>
           <div>
             <h2 className="mb-4 font-semibold text-white">{t("Our services")}</h2>
-            <ul className="space-y-3 text-sm">{services.map(service => <li key={t(service)}>{t(service)}</li>)}</ul>
+            <ul className="space-y-3 text-sm">{services.map(service => <li key={service}>{t(service)}</li>)}</ul>
           </div>
           <div>
             <h2 className="mb-4 font-semibold text-white">{t("Contact")}</h2>

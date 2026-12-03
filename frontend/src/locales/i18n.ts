@@ -16,6 +16,7 @@ function initialLanguage() {
 
 function applyLanguage(language: string) {
   document.documentElement.lang = language === 'fa' ? 'fa-AF' : language === 'ps' ? 'ps-AF' : 'en'
+  document.title = i18n.t('Hewad Imtiaz Construction and Road Building Co')
   document.documentElement.dir = language === 'en' ? 'ltr' : 'rtl'
   try { localStorage.setItem('hewadimtiaz-language', language) } catch { /* Optional persistence. */ }
 }

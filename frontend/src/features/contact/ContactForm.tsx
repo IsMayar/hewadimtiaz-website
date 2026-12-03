@@ -17,7 +17,6 @@ export default function ContactForm({ selected }: { selected: ContactInput['serv
   })
 
   async function onSubmit(input: ContactInput) {
-  const { t } = useTranslation()
     setStatus(null)
     try {
       await submitContact(input)
