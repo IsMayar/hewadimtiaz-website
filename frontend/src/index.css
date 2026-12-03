@@ -147,7 +147,19 @@
 }
 
 
-html[dir="rtl"] { font-family: Tahoma, Arial, sans-serif; }
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/vazirmatn.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+html[dir="rtl"], :lang(fa), :lang(ps) { font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; }
+html[dir="rtl"] { --font-sans: 'Vazirmatn', Tahoma, Arial, sans-serif; }
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { line-height: 1.45; letter-spacing: normal; }
+html[dir="rtl"] p { line-height: 1.9; }
+html[dir="rtl"] .tracking-widest { letter-spacing: normal; }
+
 html[dir="rtl"] .tracking-tight, html[dir="rtl"] .uppercase { letter-spacing: normal; }
 html[dir="rtl"] .lucide-arrow-right, html[dir="rtl"] .lucide-chevron-left, html[dir="rtl"] .lucide-chevron-right { transform: scaleX(-1); }
 

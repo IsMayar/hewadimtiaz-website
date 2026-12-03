@@ -22,13 +22,13 @@ function MainNavigation() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <nav aria-label={t("Main navigation")} className="hidden items-center gap-2 xl:flex">
+      <nav aria-label={t("Main navigation")} className="hidden flex-1 items-center justify-end gap-1 xl:flex">
         <NavigationLinks />
-        <Link to="/contact" className="brand-button ms-3">{t("Contact us")}</Link>
+        <div className="ms-2 flex shrink-0 items-center gap-2 border-s border-slate-200 ps-3"><LanguageSwitcher /><Link to="/contact" className="brand-button whitespace-nowrap !min-h-10 !px-4 !py-2">{t("Contact us")}</Link></div>
       </nav>
-      <button type="button" aria-expanded={open} aria-controls="mobile-navigation" aria-label={t(open ? 'Close navigation' : 'Open navigation')} onClick={() => setOpen(!open)} className="rounded-md border border-slate-200 p-3 xl:hidden">
+      <div className="flex shrink-0 items-center gap-2 xl:hidden"><LanguageSwitcher /><button type="button" aria-expanded={open} aria-controls="mobile-navigation" aria-label={t(open ? 'Close navigation' : 'Open navigation')} onClick={() => setOpen(!open)} className="rounded-md border border-slate-200 p-2.5">
         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-      </button>
+      </button></div>
       {open && (
         <nav id="mobile-navigation" aria-label={t("Mobile navigation")} className="flex w-full flex-col gap-2 border-t pt-4 xl:hidden">
           <NavigationLinks close={() => setOpen(false)} />
@@ -49,16 +49,15 @@ export default function Header() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>{t("Kabul, Afghanistan")}</span>
             <div className="flex items-center gap-5">
-              <a href={`tel:${company.phone}`} className="flex items-center gap-2"><Phone size={13} /> {company.phoneDisplay}</a>
-              <a href={`mailto:${company.email}`} className="flex items-center gap-2"><Mail size={13} /> {company.email}</a>
+              <a href={`tel:${company.phone}`} className="flex items-center gap-2"><Phone size={13} /> <bdi dir="ltr">{company.phoneDisplay}</bdi></a>
+              <a href={`mailto:${company.email}`} className="flex items-center gap-2"><Mail size={13} /> <bdi dir="ltr">{company.email}</bdi></a>
             </div>
           </div>
         </Container>
       </div>
       <Container>
-        <div className="flex flex-wrap items-center justify-between gap-3 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 py-3">
           <Brand />
-          <LanguageSwitcher />
           <MainNavigation key={location.pathname} />
         </div>
       </Container>
