@@ -1,3 +1,7 @@
+import { Mail, Phone, MapPin } from 'lucide-react'
+import Reveal from '@/components/shared/Reveal'
+import EditorialSection from '@/components/shared/EditorialSection'
+import { faqs } from '@/config/editorial'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 import PageHeader from '@/components/shared/PageHeader'
@@ -15,21 +19,22 @@ export default function ContactPage() {
     <>
       <PageHeader title={t("Contact us")} description={t("Get in touch to discuss your construction and infrastructure requirements.")} />
       <Container>
-        <div className="grid gap-8 pb-12 lg:grid-cols-[2fr_1fr]">
+        <Reveal className="grid gap-8 pb-12 lg:grid-cols-[2fr_1fr]">
           <ContactForm key={selected} selected={selected} />
           <aside className="space-y-5">
-            <section className="space-y-4 rounded-xl bg-slate-50 p-6">
-              <h2 className="text-xl font-bold">{t("Contact information")}</h2>
+            <section className="space-y-5 rounded-2xl bg-slate-950 p-8 text-white">
+              <Mail className="text-amber-300" aria-hidden="true" /><h2 className="text-xl font-bold">{t("Contact information")}</h2>
               <a className="block break-all underline" href={`mailto:${company.email}`}>{company.email}</a>
               <a className="block break-all underline" href={`mailto:${company.alternativeEmail}`}>{company.alternativeEmail}</a>
-              <a className="block underline" href={`tel:${company.phone}`}>{company.phoneDisplay}</a>
+              <a className="flex items-center gap-2 underline" href={`tel:${company.phone}`}><Phone size={16} aria-hidden="true" /><bdi>{company.phoneDisplay}</bdi></a>
               <a className="brand-button" href={company.whatsappUrl} target="_blank" rel="noopener noreferrer">{t("Chat on WhatsApp")}</a>
             </section>
-            <section className="rounded-xl border p-6"><h2 className="text-xl font-bold">{t("Our office")}</h2><address className="mt-4 not-italic leading-7">{t(company.address)}</address><p className="mt-4">{t(company.leader)} · {t('CEO & President')}</p><a className="mt-4 inline-block font-semibold text-amber-800 underline" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener noreferrer">{t("Open address in Google Maps")}</a></section>
+            <section className="editorial-card p-8"><MapPin className="mb-4 text-amber-700" aria-hidden="true" /><h2 className="text-xl font-bold">{t("Our office")}</h2><address className="mt-4 not-italic leading-7">{t(company.address)}</address><p className="mt-4">{t(company.leader)} · {t('CEO & President')}</p><a className="mt-4 inline-block font-semibold text-amber-800 underline" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener noreferrer">{t("Open address in Google Maps")}</a></section>
           </aside>
-        </div>
+        </Reveal>
         <section className="pb-16"><h2 className="mb-4 text-2xl font-bold">{t("Office location")}</h2><iframe title={t("Google Maps search for the company office address")} src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-80 w-full rounded-xl border" /><p className="mt-3 text-sm text-slate-600">{t("Map based on the published street address; confirm the exact office location with our team.")}</p></section>
       </Container>
+      <EditorialSection muted><div className="section-intro"><p className="eyebrow">{t("Contact our team")}</p><h2>{t("Frequently asked questions")}</h2></div><div className="grid gap-3">{faqs.map(([q, answer]) => <details key={q} className="editorial-card p-6"><summary className="cursor-pointer font-bold">{t(q)}</summary><p className="mt-4 leading-7 text-slate-600">{t(answer)}</p></details>)}</div></EditorialSection>
     </>
   )
 }
