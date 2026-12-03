@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -8,6 +9,7 @@ import { submitContact } from './contact-api'
 const fieldClass = 'mt-2 w-full rounded-md border border-slate-300 bg-white px-3 py-3 text-sm aria-invalid:border-red-600'
 
 export default function ContactForm({ selected }: { selected: ContactInput['service'] }) {
+  const { t } = useTranslation()
   const [status, setStatus] = useState<{ kind: 'success' | 'error'; message: string } | null>(null)
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
@@ -15,6 +17,7 @@ export default function ContactForm({ selected }: { selected: ContactInput['serv
   })
 
   async function onSubmit(input: ContactInput) {
+  const { t } = useTranslation()
     setStatus(null)
     try {
       await submitContact(input)
@@ -29,19 +32,19 @@ export default function ContactForm({ selected }: { selected: ContactInput['serv
 
   return (
     <section className="rounded-xl border p-6 sm:p-8">
-      <h2 className="text-2xl font-bold">Project inquiry</h2>
-      <p className="mt-3 text-sm leading-6 text-slate-600">Tell us about your project. Your details will be used to respond to your inquiry.</p>
+      <h2 className="text-2xl font-bold">{t("Project inquiry")}</h2>
+      <p className="mt-3 text-sm leading-6 text-slate-600">{t("Tell us about your project. Your details will be used to respond to your inquiry.")}</p>
       <form className="mt-6 space-y-5" noValidate onSubmit={handleSubmit(onSubmit, () => setStatus(null))}>
         <div className="grid gap-5 sm:grid-cols-2">
-          <div><label htmlFor="contact-name" className="text-sm font-medium">Full name</label><input id="contact-name" autoComplete="name" required maxLength={100} className={fieldClass} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-error' : undefined} {...register('name')} />{errors.name && <p id="name-error" className="mt-1 text-sm text-red-700">{errors.name.message}</p>}</div>
-          <div><label htmlFor="contact-email" className="text-sm font-medium">Email address</label><input id="contact-email" type="email" autoComplete="email" required maxLength={200} className={fieldClass} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-error' : undefined} {...register('email')} />{errors.email && <p id="email-error" className="mt-1 text-sm text-red-700">{errors.email.message}</p>}</div>
+          <div><label htmlFor="contact-name" className="text-sm font-medium">{t("Full name")}</label><input id="contact-name" autoComplete="name" required maxLength={100} className={fieldClass} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-error' : undefined} {...register('name')} />{errors.name && <p id="name-error" className="mt-1 text-sm text-red-700">{t(errors.name.message || 'Invalid value', { defaultValue: t('Invalid value') })}</p>}</div>
+          <div><label htmlFor="contact-email" className="text-sm font-medium">{t("Email address")}</label><input id="contact-email" type="email" dir="ltr" autoComplete="email" required maxLength={200} className={fieldClass} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-error' : undefined} {...register('email')} />{errors.email && <p id="email-error" className="mt-1 text-sm text-red-700">{t(errors.email.message || 'Invalid value', { defaultValue: t('Invalid value') })}</p>}</div>
         </div>
-        <div><label htmlFor="contact-service" className="text-sm font-medium">Service</label><select id="contact-service" className={fieldClass} aria-invalid={!!errors.service} aria-describedby={errors.service ? 'service-error' : undefined} {...register('service')}><option value="">General inquiry</option>{services.map(service => <option key={service}>{service}</option>)}</select>{errors.service && <p id="service-error" className="mt-1 text-sm text-red-700">{errors.service.message}</p>}</div>
-        <div><label htmlFor="contact-message" className="text-sm font-medium">Project details</label><textarea id="contact-message" required maxLength={1500} rows={5} className={fieldClass} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'message-error' : undefined} {...register('message')} />{errors.message && <p id="message-error" className="mt-1 text-sm text-red-700">{errors.message.message}</p>}</div>
-        <div hidden aria-hidden="true"><label>Leave empty<input tabIndex={-1} autoComplete="off" {...register('website')} /></label></div>
-        {status && <p role={status.kind === 'error' ? 'alert' : 'status'} className={'rounded-md border p-3 text-sm ' + (status.kind === 'error' ? 'border-red-200 text-red-800' : 'border-green-200 text-green-800')}>{status.message}</p>}
-        <button type="submit" disabled={isSubmitting} className="brand-button disabled:cursor-not-allowed disabled:opacity-60">{isSubmitting ? 'Sending inquiry…' : 'Send inquiry'}</button>
-        <p className="text-xs text-slate-600">Alternatively, email <a className="underline" href={`mailto:${company.email}`}>{company.email}</a>.</p>
+        <div><label htmlFor="contact-service" className="text-sm font-medium">{t("Service")}</label><select id="contact-service" className={fieldClass} aria-invalid={!!errors.service} aria-describedby={errors.service ? 'service-error' : undefined} {...register('service')}><option value="">{t("General inquiry")}</option>{services.map(service => <option key={service} value={service}>{t(service)}</option>)}</select>{errors.service && <p id="service-error" className="mt-1 text-sm text-red-700">{t(errors.service.message || 'Invalid value', { defaultValue: t('Invalid value') })}</p>}</div>
+        <div><label htmlFor="contact-message" className="text-sm font-medium">{t("Project details")}</label><textarea id="contact-message" required maxLength={1500} rows={5} className={fieldClass} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'message-error' : undefined} {...register('message')} />{errors.message && <p id="message-error" className="mt-1 text-sm text-red-700">{t(errors.message.message || 'Invalid value', { defaultValue: t('Invalid value') })}</p>}</div>
+        <div hidden aria-hidden="true"><label>{t("Leave empty")}<input tabIndex={-1} autoComplete="off" {...register('website')} /></label></div>
+        {status && <p role={status.kind === 'error' ? 'alert' : 'status'} className={'rounded-md border p-3 text-sm ' + (status.kind === 'error' ? 'border-red-200 text-red-800' : 'border-green-200 text-green-800')}>{t(status.message)}</p>}
+        <button type="submit" disabled={isSubmitting} className="brand-button disabled:cursor-not-allowed disabled:opacity-60">{t(isSubmitting ? 'Sending inquiry…' : 'Send inquiry')}</button>
+        <p className="text-xs text-slate-600">{t("Alternatively, email")} <a className="underline" href={`mailto:${company.email}`}>{company.email}</a>.</p>
       </form>
     </section>
   )
