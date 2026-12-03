@@ -2,6 +2,8 @@ import { createBrowserRouter } from 'react-router-dom'
 import RootLayout from '@/layouts/RootLayout'
 import HomePage from '@/features/home/HomePage'
 import AboutPage from '@/features/about/AboutPage'
+import ServiceDetailPage from '@/features/services/ServiceDetailPage'
+import ProjectDetailPage from '@/features/projects/ProjectDetailPage'
 import ServicesPage from '@/features/services/ServicesPage'
 import ProjectsPage from '@/features/projects/ProjectsPage'
 import CertificationsPage from '@/features/certifications/CertificationsPage'
@@ -17,7 +19,9 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'about', element: <AboutPage /> },
       { path: 'services', element: <ServicesPage /> },
+      { path: 'services/:slug', element: <ServiceDetailPage /> },
       { path: 'projects', element: <ProjectsPage /> },
+      { path: 'projects/:slug', element: <ProjectDetailPage /> },
       { path: 'certifications', element: <CertificationsPage /> },
       { path: 'gallery', element: <GalleryPage /> },
       { path: 'contact', element: <ContactPage /> },
