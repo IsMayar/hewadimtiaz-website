@@ -6,7 +6,7 @@ import { services, company } from '@/config/company'
 import { contactSchema, type ContactInput } from './contact-schema'
 import { submitContact } from './contact-api'
 
-const fieldClass = 'mt-2 w-full rounded-md border border-slate-300 bg-white px-3 py-3 text-sm aria-invalid:border-red-600'
+const fieldClass = 'mt-2 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 focus:bg-white focus:ring-2 focus:ring-amber-400 text-sm aria-invalid:border-red-600'
 
 export default function ContactForm({ selected }: { selected: ContactInput['service'] }) {
   const { t } = useTranslation()
@@ -30,7 +30,7 @@ export default function ContactForm({ selected }: { selected: ContactInput['serv
   }
 
   return (
-    <section className="rounded-xl border p-6 sm:p-8">
+    <section className="editorial-card p-6 sm:p-10">
       <h2 className="text-2xl font-bold">{t("Project inquiry")}</h2>
       <p className="mt-3 text-sm leading-6 text-slate-600">{t("Tell us about your project. Your details will be used to respond to your inquiry.")}</p>
       <form className="mt-6 space-y-5" noValidate onSubmit={handleSubmit(onSubmit, () => setStatus(null))}>

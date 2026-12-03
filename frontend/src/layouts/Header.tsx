@@ -11,7 +11,7 @@ import { navigation } from '@/config/navigation'
 function NavigationLinks({ close }: { close?: () => void }) {
   const { t } = useTranslation()
   return navigation.filter(item => item.to !== '/contact').map(({ label, to }) => (
-    <NavLink key={to} to={to} end={to === '/'} onClick={close} className={({ isActive }) => 'rounded-sm px-2 py-2 text-sm font-medium transition-colors hover:text-amber-700 ' + (isActive ? 'text-amber-700 underline underline-offset-8' : 'text-slate-700')}>
+    <NavLink key={to} to={to} end={to === '/'} onClick={close} className={({ isActive }) => 'rounded-lg px-2 py-2 text-sm font-semibold transition-colors hover:text-amber-700 ' + (isActive ? 'bg-amber-50 text-amber-900' : 'text-slate-700')}>
       {t(label)}
     </NavLink>
   ))
@@ -43,7 +43,7 @@ export default function Header() {
   const { t } = useTranslation()
   const location = useLocation()
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-lg">
       <div className="hidden bg-slate-900 py-2 text-xs text-white sm:block">
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -56,7 +56,7 @@ export default function Header() {
         </Container>
       </div>
       <Container>
-        <div className="flex flex-wrap items-center justify-between gap-3 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 py-4">
           <Brand />
           <LanguageSwitcher />
           <MainNavigation key={location.pathname} />

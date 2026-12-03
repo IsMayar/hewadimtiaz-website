@@ -9,14 +9,14 @@ export default function Footer() {
   return (
     <footer className="bg-slate-950 text-slate-300">
       <Container>
-        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-12 py-20 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="mb-4 inline-flex rounded-lg bg-white p-2"><img src={company.logo} alt={t("Hewad Imtiaz logo")} width={70} height={70} className="object-contain" /></div>
             <h2 className="font-bold text-white">{t(company.fullName)}</h2>
             <p className="mt-3 text-sm leading-6">{t("Construction and infrastructure services across Afghanistan since 2019.")}</p>
           </div>
           <div>
-            <h2 className="mb-4 font-semibold text-white">{t("Explore")}</h2>
+            <h2 className="mb-5 text-base font-bold text-white">{t("Explore")}</h2>
             <ul className="space-y-3 text-sm">{navigation.map(item => <li key={item.to}><Link className="hover:text-amber-300" to={item.to}>{t(item.label)}</Link></li>)}</ul>
           </div>
           <div>
