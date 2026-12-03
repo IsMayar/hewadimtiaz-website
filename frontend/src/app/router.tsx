@@ -1,0 +1,28 @@
+import { createBrowserRouter } from 'react-router-dom'
+import RootLayout from '@/layouts/RootLayout'
+import HomePage from '@/features/home/HomePage'
+import AboutPage from '@/features/about/AboutPage'
+import ServicesPage from '@/features/services/ServicesPage'
+import ProjectsPage from '@/features/projects/ProjectsPage'
+import CertificationsPage from '@/features/certifications/CertificationsPage'
+import GalleryPage from '@/features/gallery/GalleryPage'
+import ContactPage from '@/features/contact/ContactPage'
+import PrivacyPage from '@/pages/PrivacyPage'
+import NotFoundPage from '@/pages/NotFoundPage'
+
+export const router = createBrowserRouter([
+  {
+    element: <RootLayout />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'about', element: <AboutPage /> },
+      { path: 'services', element: <ServicesPage /> },
+      { path: 'projects', element: <ProjectsPage /> },
+      { path: 'certifications', element: <CertificationsPage /> },
+      { path: 'gallery', element: <GalleryPage /> },
+      { path: 'contact', element: <ContactPage /> },
+      { path: 'privacy-policy', element: <PrivacyPage /> },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+])
