@@ -12,7 +12,7 @@ export default function AboutPage() {
       <PageHeader title={t("About Hewad Imtiaz")} description={t("Construction, road building and civil engineering across Afghanistan since 2019.")} />
       <Container>
         <div className="grid items-center gap-10 pb-16 lg:grid-cols-2">
-          <img src={gallery[0].src} alt={t(gallery[0].alt)} width={800} height={580} className="aspect-[4/3] w-full rounded-xl object-cover" />
+          <img src={gallery[0].src} srcSet={gallery[0].srcSet} sizes="(min-width: 1024px) 50vw, 100vw" decoding="async" alt={t(gallery[0].alt)} width={gallery[0].width} height={gallery[0].height} className="aspect-[4/3] w-full rounded-xl object-cover" />
           <div><SectionHeading eyebrow={t("Company overview")} title={t("Hewad Imtiaz Construction and Road Building Co")} description={t("Established on 1 January 2019, our company provides civil engineering, road construction and infrastructure development services across Afghanistan.")} /><Link to="/services" className="brand-button">{t("Explore our services")}</Link></div>
         </div>
         <div className="grid gap-6 pb-16 md:grid-cols-2">

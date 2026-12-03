@@ -14,7 +14,7 @@ export default function ProjectDetailPage() {
       <PageHeader title={t(gallery[3].caption)} description={t("Project photograph from the company's published gallery.")} parent={{ title: t('Projects'), to: '/projects' }} />
       <Container>
         <div className="grid gap-8 pb-16 lg:grid-cols-[2fr_1fr]">
-          <img src={gallery[3].src} alt={t(gallery[3].alt)} width={800} height={586} className="w-full rounded-xl" />
+          <img src={gallery[3].src} srcSet={gallery[3].srcSet} sizes="(min-width: 1024px) 50vw, 100vw" decoding="async" alt={t(gallery[3].alt)} width={gallery[3].width} height={gallery[3].height} className="w-full rounded-xl" />
           <section className="rounded-xl border p-6"><h2 className="text-xl font-bold">{t("Project information")}</h2><p className="mt-4 leading-7 text-slate-600">{t("The project name appears on the published photograph. Further project documentation is not currently available online.")}</p><Link to="/contact" className="brand-button mt-6">{t("Request information")}</Link></section>
         </div>
       </Container>

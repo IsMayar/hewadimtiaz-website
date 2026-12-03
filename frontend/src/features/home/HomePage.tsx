@@ -20,7 +20,7 @@ export default function HomePage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-slate-900 text-white">
-        <img src={gallery[2].src} alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src={gallery[2].src} srcSet={gallery[2].srcSet} sizes="100vw" decoding="async" alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r rtl:bg-gradient-to-l from-slate-950 via-slate-950/85 to-slate-950/35" />
         <Container>
           <div className="max-w-3xl py-24 sm:py-32 lg:py-40">
@@ -44,7 +44,7 @@ export default function HomePage() {
       <section className="py-16 sm:py-24">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-2">
-            <img src={gallery[0].src} alt={t(gallery[0].alt)} loading="lazy" width={800} height={579} className="aspect-[4/3] w-full rounded-xl object-cover" />
+            <img src={gallery[0].src} srcSet={gallery[0].srcSet} sizes="(min-width: 1024px) 50vw, 100vw" decoding="async" alt={t(gallery[0].alt)} loading="lazy" width={gallery[0].width} height={gallery[0].height} className="aspect-[4/3] w-full rounded-xl object-cover" />
             <div>
               <SectionHeading eyebrow={t("About us")} title={t("Engineering infrastructure across Afghanistan")} description={t("Established on 1 January 2019, Hewad Imtiaz works in construction, road building and civil engineering.")} />
               <div className="mb-6 border-s-4 border-amber-400 ps-4"><p className="font-semibold">{t(company.leader)}</p><p className="text-sm text-slate-600">{t("CEO & President")}</p></div>
@@ -68,7 +68,7 @@ export default function HomePage() {
         <Container>
           <SectionHeading eyebrow={t("Our work")} title={t("Project gallery")} description={t("A selection of photographs from the company's existing project gallery.")} />
           <div className="grid gap-5 md:grid-cols-3">
-            {[gallery[0], gallery[3], gallery[4]].map(photo => <figure key={photo.src} className="overflow-hidden rounded-xl border border-slate-200"><img src={photo.src} alt={t(photo.alt)} loading="lazy" width={800} height={580} className="aspect-[4/3] w-full object-cover" /><figcaption className="p-4 text-sm font-medium">{t('caption' in photo ? photo.caption : photo.alt)}</figcaption></figure>)}
+            {[gallery[0], gallery[3], gallery[4]].map(photo => <figure key={photo.src} className="overflow-hidden rounded-xl border border-slate-200"><img src={photo.src} srcSet={photo.srcSet} sizes="(min-width: 768px) 33vw, 100vw" decoding="async" alt={t(photo.alt)} loading="lazy" width={photo.width} height={photo.height} className="aspect-[4/3] w-full object-cover" /><figcaption className="p-4 text-sm font-medium">{t('caption' in photo ? photo.caption : photo.alt)}</figcaption></figure>)}
           </div>
           <Link to="/gallery" className="mt-8 inline-flex items-center gap-2 font-semibold text-amber-800 hover:underline">{t("View all photographs")} <ArrowRight size={17} /></Link>
         </Container>

@@ -22,6 +22,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+      - run: node scripts/check-media.mjs
   backend:
     runs-on: ubuntu-latest
     defaults:
