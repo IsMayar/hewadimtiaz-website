@@ -13,7 +13,7 @@ const inquiry: ContactInput = {
 
 describe("Contact API", () => {
   it("accepts a valid inquiry and calls delivery once", async () => {
-    const send = vi.fn(async (_input: ContactInput) => {});
+    const send = vi.fn(async () => {});
     const result = await request(createApp(send)).post("/api/contact").send(inquiry);
     expect(result.status).toBe(200);
     expect(result.body).toEqual({ success: true });
@@ -29,14 +29,14 @@ describe("Contact API", () => {
     { website: "spam.example" },
     { to: "attacker@example.com" },
   ])("rejects invalid or unexpected data", async (change) => {
-    const send = vi.fn(async (_input: ContactInput) => {});
+    const send = vi.fn(async () => {});
     const result = await request(createApp(send)).post("/api/contact").send({ ...inquiry, ...change });
     expect(result.status).toBe(400);
     expect(send).not.toHaveBeenCalled();
   });
 
   it("rejects non-JSON content", async () => {
-    const send = vi.fn(async (_input: ContactInput) => {});
+    const send = vi.fn(async () => {});
     const result = await request(createApp(send)).post("/api/contact").type("text").send("hello");
     expect(result.status).toBe(415);
     expect(send).not.toHaveBeenCalled();
@@ -50,7 +50,7 @@ describe("Contact API", () => {
   });
 
   it("limits repeated requests", async () => {
-    const send = vi.fn(async (_input: ContactInput) => {});
+    const send = vi.fn(async () => {});
     const app = createApp(send);
     for (let i = 0; i < 5; i++) {
       expect((await request(app).post("/api/contact").send(inquiry)).status).toBe(200);
