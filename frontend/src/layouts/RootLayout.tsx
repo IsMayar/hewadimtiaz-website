@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import Header from './Header'
 import Footer from './Footer'
+import WhatsAppButton from '@/components/shared/WhatsAppButton'
 
 export default function RootLayout() {
   return (
@@ -9,6 +10,7 @@ export default function RootLayout() {
       <Header />
       <main id="main-content" className="flex-1"><Outlet /></main>
       <Footer />
+      <WhatsAppButton />
     </div>
   )
 }
