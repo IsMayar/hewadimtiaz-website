@@ -13,7 +13,7 @@ export const company = {
   alternativeEmail: 'hewadimtiaz@gmail.com',
   address: 'Khoshal Khan Mena, Behind Ariana Hotel, District 5, Kabul, Afghanistan',
   whatsappUrl: 'https://wa.me/93773300605',
-  logo: 'https://hewadimtiaz.com/HIC%20Logo.png',
+  logo: '/images/company/logo.png',
 } as const
 
 export const services = [
@@ -26,9 +26,9 @@ export const services = [
 ] as const
 
 export const gallery = [
-  { src: 'https://hewadimtiaz.com/project1.jpg', alt: 'Excavators and trucks at an earthworks site' },
-  { src: 'https://hewadimtiaz.com/project2.jpg', alt: 'Gathering at a construction site' },
-  { src: 'https://hewadimtiaz.com/project3.jpg', alt: 'Road grading equipment in a mountainous area' },
-  { src: 'https://hewadimtiaz.com/project4.jpg', alt: 'Stone road surface under construction', caption: 'Khoshk Road Project' },
-  { src: 'https://hewadimtiaz.com/project5.jpg', alt: 'Field worker using soil testing equipment' },
+  { src: '/images/company/project1-960.webp', srcSet: '/images/company/project1-480.webp 480w, /images/company/project1-960.webp 800w', width: 800, height: 579, alt: 'Excavators and trucks at an earthworks site' },
+  { src: '/images/company/project2-960.webp', srcSet: '/images/company/project2-480.webp 480w, /images/company/project2-960.webp 800w', width: 800, height: 579, alt: 'Gathering at a construction site' },
+  { src: '/images/company/project3-960.webp', srcSet: '/images/company/project3-480.webp 480w, /images/company/project3-960.webp 800w', width: 800, height: 586, alt: 'Road grading equipment in a mountainous area' },
+  { src: '/images/company/project4-960.webp', srcSet: '/images/company/project4-480.webp 480w, /images/company/project4-960.webp 800w', width: 800, height: 586, alt: 'Stone road surface under construction', caption: 'Khoshk Road Project' },
+  { src: '/images/company/project5-960.webp', srcSet: '/images/company/project5-480.webp 480w, /images/company/project5-960.webp 800w', width: 800, height: 586, alt: 'Field worker using soil testing equipment' },
 ] as const
