@@ -1,7 +1,7 @@
 import "dotenv/config";
 import app from "./app.js";
-const PORT = Number(process.env.PORT || 5000);
+import { env } from "./config/env.js";
 
-app.listen(PORT, () => {
-  console.log(`Hewad Imtiaz API running on http://localhost:${PORT}`);
+app.listen(env.PORT, () => {
+  console.log(`Hewad Imtiaz API running on http://localhost:${env.PORT}`);
 });
