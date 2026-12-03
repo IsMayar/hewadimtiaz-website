@@ -128,3 +128,20 @@
     @apply font-sans;
     }
 }
+
+@layer base {
+  :root {
+    --foreground: #0f172a;
+    --primary: #0f172a;
+    --primary-foreground: #ffffff;
+    --ring: #b45309;
+  }
+  body { margin: 0; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #b45309; outline-offset: 4px; }
+}
+
+@layer components {
+  .brand-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-300;
+  }
+}
