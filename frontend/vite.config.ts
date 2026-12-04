@@ -4,9 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 
 export default defineConfig({
-  devtools: {
-    apply: "serve",
-  },
+  devtools: false,
 
   server: { proxy: { "/api": "http://localhost:5000" } },
 
