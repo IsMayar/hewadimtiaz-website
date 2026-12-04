@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -30,10 +31,10 @@ export default function ContactForm({ selected }: { selected: ContactInput['serv
   }
 
   return (
-    <section className="editorial-card p-6 sm:p-10">
+    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
       <h2 className="text-2xl font-bold">{t("Project inquiry")}</h2>
       <p className="mt-3 text-sm leading-6 text-slate-600">{t("Tell us about your project. Your details will be used to respond to your inquiry.")}</p>
-      <form className="mt-6 space-y-5" noValidate onSubmit={handleSubmit(onSubmit, () => setStatus(null))}>
+      <form className="mt-6 space-y-4" noValidate onSubmit={handleSubmit(onSubmit, () => setStatus(null))}>
         <div className="grid gap-5 sm:grid-cols-2">
           <div><label htmlFor="contact-name" className="text-sm font-medium">{t("Full name")}</label><input id="contact-name" autoComplete="name" required maxLength={100} className={fieldClass} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-error' : undefined} {...register('name')} />{errors.name && <p id="name-error" className="mt-1 text-sm text-red-700">{t(errors.name.message || 'Invalid value', { defaultValue: t('Invalid value') })}</p>}</div>
           <div><label htmlFor="contact-email" className="text-sm font-medium">{t("Email address")}</label><input id="contact-email" type="email" dir="ltr" autoComplete="email" required maxLength={200} className={fieldClass} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-error' : undefined} {...register('email')} />{errors.email && <p id="email-error" className="mt-1 text-sm text-red-700">{t(errors.email.message || 'Invalid value', { defaultValue: t('Invalid value') })}</p>}</div>
@@ -42,7 +43,7 @@ export default function ContactForm({ selected }: { selected: ContactInput['serv
         <div><label htmlFor="contact-message" className="text-sm font-medium">{t("Project details")}</label><textarea id="contact-message" required maxLength={1500} rows={5} className={fieldClass} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'message-error' : undefined} {...register('message')} />{errors.message && <p id="message-error" className="mt-1 text-sm text-red-700">{t(errors.message.message || 'Invalid value', { defaultValue: t('Invalid value') })}</p>}</div>
         <div hidden aria-hidden="true"><label>{t("Leave empty")}<input tabIndex={-1} autoComplete="off" {...register('website')} /></label></div>
         {status && <p role={status.kind === 'error' ? 'alert' : 'status'} className={'rounded-md border p-3 text-sm ' + (status.kind === 'error' ? 'border-red-200 text-red-800' : 'border-green-200 text-green-800')}>{t(status.message)}</p>}
-        <button type="submit" disabled={isSubmitting} className="brand-button disabled:cursor-not-allowed disabled:opacity-60">{t(isSubmitting ? 'Sending inquiry…' : 'Send inquiry')}</button>
+        <button type="submit" disabled={isSubmitting} className="brand-button w-full disabled:cursor-not-allowed disabled:opacity-60">{t(isSubmitting ? 'Sending inquiry…' : 'Send inquiry')}<ArrowRight size={18}/></button>
         <p className="text-xs text-slate-600">{t("Alternatively, email")} <a className="underline" href={`mailto:${company.email}`}>{company.email}</a>.</p>
       </form>
     </section>

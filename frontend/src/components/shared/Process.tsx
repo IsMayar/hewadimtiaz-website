@@ -1,8 +1,11 @@
 import { useTranslation } from 'react-i18next'
+import { ClipboardList, DraftingCompass, HardHat, CheckCircle2 } from 'lucide-react'
 import { processSteps } from '@/config/editorial'
-import EditorialSection from './EditorialSection'
+import Container from './Container'
+import Reveal from './Reveal'
 
+const icons = [ClipboardList, DraftingCompass, HardHat, CheckCircle2]
 export default function Process() {
   const { t } = useTranslation()
-  return <EditorialSection muted><div className="section-intro"><p className="eyebrow">{t('Project planning')}</p><h2>{t('From initial inquiry to handover')}</h2><p>{t('Illustrative project workflow; actual scope is agreed for each contract.')}</p></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{processSteps.map(([title, description], index) => <article key={title} className="editorial-card p-6"><span className="text-3xl font-bold text-amber-700">0{index + 1}</span><h3 className="mt-6 text-xl font-bold">{t(title)}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{t(description)}</p></article>)}</div></EditorialSection>
+  return <section className="bg-slate-950 py-12 text-white"><Container><Reveal className="grid items-start gap-8 lg:grid-cols-[1fr_3fr]"><div><p className="text-xs font-bold uppercase text-amber-300">{t('Project planning')}</p><h2 className="mt-3 text-3xl font-extrabold">{t('From initial inquiry to handover')}</h2><p className="mt-3 text-xs leading-6 text-slate-300">{t('Illustrative project workflow; actual scope is agreed for each contract.')}</p></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{processSteps.map(([title,description],i)=>{const Icon=icons[i];return <article key={title} className="rounded-lg border border-white/15 bg-white/5 p-4"><div className="flex items-center gap-3"><span className="rounded bg-amber-600 px-2 py-1 text-sm font-bold">0{i+1}</span><Icon size={24} className="text-amber-300"/></div><h3 className="mt-4 font-bold">{t(title)}</h3><p className="mt-2 text-xs leading-6 text-slate-300">{t(description)}</p></article>})}</div></Reveal></Container></section>
 }

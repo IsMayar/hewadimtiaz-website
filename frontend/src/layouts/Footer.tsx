@@ -8,9 +8,9 @@ import { navigation } from '@/config/navigation'
 export default function Footer() {
   const { t } = useTranslation()
   return (
-    <footer className="industrial-footer bg-slate-950 text-slate-300">
+    <footer className="bg-slate-950 text-slate-300">
       <Container>
-        <div className="grid gap-12 py-20 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="mb-4 inline-flex bg-white p-2"><img src={company.logo} alt={t("Hewad Imtiaz logo")} width={70} height={70} className="object-contain" /></div>
             <h2 className="font-bold text-white">{t(company.fullName)}</h2>
@@ -22,7 +22,7 @@ export default function Footer() {
           </div>
           <div>
             <h2 className="mb-4 font-semibold text-white">{t("Our services")}</h2>
-            <ul className="space-y-3 text-sm">{serviceDetails.map(service => <li key={service.slug}><Link to={`/services/${service.slug}`} className="hover:text-orange-300">{t(service.title)}</Link></li>)}</ul>
+            <ul className="space-y-3 text-sm">{serviceDetails.map(service => <li key={service.slug}><Link to={`/services/${service.slug}`} className="hover:text-amber-300">{t(service.title)}</Link></li>)}</ul>
           </div>
           <div>
             <h2 className="mb-4 font-semibold text-white">{t("Contact")}</h2>
