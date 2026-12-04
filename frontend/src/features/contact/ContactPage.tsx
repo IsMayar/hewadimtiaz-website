@@ -14,6 +14,7 @@ const mapQuery = encodeURIComponent(company.address)
 export default function ContactPage() {
   const { t } = useTranslation()
   const [params] = useSearchParams()
+  const mode = params.get('inquiry') === 'quote' ? 'quote' : params.get('inquiry') === 'documents' ? 'documents' : 'general'
   const selected = services.find(service => service === params.get('service')) ?? ''
   return (
     <>
@@ -30,7 +31,7 @@ export default function ContactPage() {
             </section>
             <section className="editorial-card p-7"><MapPin className="mb-4 text-amber-700" aria-hidden="true" /><h2 className="text-xl font-bold">{t("Our office")}</h2><address className="mt-4 not-italic leading-7">{t(company.address)}</address><p className="mt-4">{t(company.leader)} · {t('CEO & President')}</p><a className="mt-4 inline-block font-semibold text-amber-800 underline" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener noreferrer">{t("Open address in Google Maps")}</a></section>
           </aside>
-          <ContactForm key={selected} selected={selected} />
+          <ContactForm key={selected+mode} selected={selected} mode={mode} />
         </Reveal>
         <section className="pb-16"><h2 className="mb-4 text-2xl font-bold">{t("Office location")}</h2><iframe title={t("Google Maps search for the company office address")} src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-72 w-full rounded-xl border" /><p className="mt-3 text-sm text-slate-600">{t("Map based on the published street address; confirm the exact office location with our team.")}</p></section>
       </Container>

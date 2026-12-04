@@ -1,28 +1,19 @@
-import EditorialSection from '@/components/shared/EditorialSection'
-import { sampleProjects } from '@/config/editorial'
 import { useState } from 'react'
-import InquiryBanner from '@/components/shared/InquiryBanner'
-import Reveal from '@/components/shared/Reveal'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { ArrowRight, HardHat, Building2, Route } from 'lucide-react'
 import PageHeader from '@/components/shared/PageHeader'
 import Container from '@/components/shared/Container'
+import InquiryBanner from '@/components/shared/InquiryBanner'
 import { gallery } from '@/config/company'
+import { sampleProjects } from '@/config/editorial'
 
+const projects = [{id:'khoshk-road',title:gallery[3].caption,category:'Road Construction',description:"Project photograph from the company's published gallery.",actual:true},...sampleProjects.map(project=>({...project,actual:false}))]
+const icons = [Route, Building2, HardHat]
 export default function ProjectsPage() {
-  const { t } = useTranslation()
-  const [category, setCategory] = useState('')
-  return (
-    <>
-      <PageHeader title={t("Projects")} description={t("Explore the published project photographs and available project information.")} />
-      <Container>
-        <Reveal className="grid gap-6 pb-16 md:grid-cols-2">
-          <article className="editorial-card photo-card overflow-hidden"><img src={gallery[3].src} srcSet={gallery[3].srcSet} sizes="(min-width: 1024px) 50vw, 100vw" decoding="async" alt={t(gallery[3].alt)} width={gallery[3].width} height={gallery[3].height} className="aspect-video w-full object-cover" /><div className="p-6"><h2 className="text-xl font-bold">{t(gallery[3].caption)}</h2><Link to="/projects/khoshk-road" className="mt-4 inline-block font-semibold text-amber-800 hover:underline">{t("View project")}</Link></div></article>
-          <article className="editorial-card photo-card overflow-hidden"><img src={gallery[0].src} srcSet={gallery[0].srcSet} sizes="(min-width: 1024px) 50vw, 100vw" decoding="async" alt={t(gallery[0].alt)} loading="lazy" width={gallery[0].width} height={gallery[0].height} className="aspect-video w-full object-cover" /><div className="p-6"><h2 className="text-xl font-bold">{t("Construction photo gallery")}</h2><Link to="/gallery" className="mt-4 inline-block font-semibold text-amber-800 hover:underline">{t("View photographs")}</Link></div></article>
-        </Reveal>
-      </Container>
-      <EditorialSection muted><div className="section-intro"><p className="eyebrow">{t("Sample project scenarios")}</p><h2>{t("Explore potential project types")}</h2><p>{t("Illustrative examples only. These are not completed or contracted company projects.")}</p></div><div className="mb-6 flex flex-wrap gap-2">{["", ...new Set(sampleProjects.map(project => project.category))].map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)} className={category === item ? "rounded-full bg-slate-950 px-4 py-2 text-sm text-white" : "rounded-full border bg-white px-4 py-2 text-sm"}>{t(item || "All examples")}</button>)}</div><div className="grid gap-5 md:grid-cols-3">{sampleProjects.filter(project => !category || project.category === category).map(project => <article key={project.id} className="editorial-card overflow-hidden"><div className="flex aspect-video items-center justify-center bg-slate-900 text-amber-300"><span className="text-sm font-bold">{t("Illustrative example")}</span></div><div className="p-6"><span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">{t("Illustrative example")}</span><h3 className="mt-5 text-xl font-bold">{t(project.title)}</h3><p className="mt-2 text-sm text-amber-800">{t(project.category)}</p><p className="mt-4 leading-7 text-slate-600">{t(project.description)}</p><Link to={`/projects/${project.id}`} className="mt-6 inline-block font-bold text-amber-800 hover:underline">{t("View project")}</Link></div></article>)}</div></EditorialSection>
-      <InquiryBanner />
-    </>
-  )
+  const {t}=useTranslation()
+  const [category,setCategory]=useState('')
+  const [status,setStatus]=useState('')
+  const filtered=projects.filter(project=>(!category||category===project.category)&&(!status||(status==='published'?project.actual:!project.actual)))
+  return <><PageHeader title={t('Projects')} description={t('Explore the published project photographs and available project information.')}/><Container><div className="mb-8 rounded-xl border bg-stone-50 p-5"><div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold">{t('Service')}<select value={category} onChange={e=>setCategory(e.target.value)} className="mt-2 block w-full rounded-lg border bg-white p-3"><option value="">{t('All services')}</option>{[...new Set(projects.map(p=>p.category))].map(item=><option key={item} value={item}>{t(item)}</option>)}</select></label><label className="text-sm font-semibold">{t('Record type')}<select value={status} onChange={e=>setStatus(e.target.value)} className="mt-2 block w-full rounded-lg border bg-white p-3"><option value="">{t('All records')}</option><option value="published">{t('Published photograph')}</option><option value="sample">{t('Illustrative example')}</option></select></label></div><div className="mt-4 flex flex-wrap items-center justify-between gap-2"><p aria-live="polite" className="text-sm text-slate-600">{filtered.length} / {projects.length} · {t('Projects')}</p><button type="button" className="text-sm font-bold text-amber-800 hover:underline" onClick={()=>{setCategory('');setStatus('')}}>{t('Clear filters')}</button></div></div><div className="grid gap-5 pb-10 sm:grid-cols-2 lg:grid-cols-3">{filtered.map(project=>{const Icon=icons[Math.max(0,sampleProjects.findIndex(p=>p.id===project.id))];return <Link key={project.id} to={'/projects/'+project.id} className="editorial-card photo-card group flex flex-col overflow-hidden">{project.actual?<img src={gallery[3].src} srcSet={gallery[3].srcSet} sizes="(min-width:1024px) 33vw,100vw" alt={t(gallery[3].alt)} width={800} height={586} className="aspect-video w-full object-cover"/>:<div className="flex aspect-video items-center justify-center bg-slate-950 text-amber-300"><Icon size={60}/></div>}<div className="flex flex-1 flex-col p-6"><span className="self-start rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">{t(project.actual?'Published photograph':'Illustrative example')}</span><h2 className="mt-4 text-xl font-bold">{t(project.title)}</h2><p className="mt-2 text-sm font-medium text-amber-800">{t(project.category)}</p><p className="mt-3 flex-1 text-sm leading-7 text-slate-600">{t(project.description)}</p><span className="mt-5 flex items-center justify-between font-bold text-amber-800">{t('View project')}<ArrowRight size={18}/></span></div></Link>})}</div>{!filtered.length&&<p className="mb-10 rounded-lg border p-6 text-center">{t('No matching projects')}</p>}<p className="mb-6 text-sm text-slate-600">{t('Illustrative examples only. These are not completed or contracted company projects.')}</p><Link to="/gallery" className="dark-button mb-12">{t('View photographs')}<ArrowRight size={16}/></Link></Container><InquiryBanner/></>
 }
