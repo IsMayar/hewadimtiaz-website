@@ -225,3 +225,11 @@ html[dir="rtl"] .lucide-arrow-right, html[dir="rtl"] .lucide-chevron-left, html[
 @media (prefers-reduced-motion: no-preference) { .photo-card:hover img { transform: scale(1.035); } }
 html[dir="rtl"] .home-display,html[dir="rtl"] .page-display,html[dir="rtl"] .section-intro h2 { letter-spacing: normal; line-height: 1.4; }
 @media(max-width: 640px) { .home-hero { min-height: 440px; padding-block: 3rem 4rem; } .credential-strip { margin-top: -1.25rem; } }
+
+@media print {
+  body:has(.print-profile) header, body:has(.print-profile) footer, body:has(.print-profile) .no-print, body:has(.print-profile) [href*="wa.me"], body:has(.print-profile) #root > div > div:first-child { display: none !important; }
+  .print-profile { border: 0; padding: 0; margin: 0; color: #111; }
+  .print-profile section { break-inside: avoid; }
+}
+:where(button,a,input,select,textarea):focus-visible { outline: 2px solid #795900; outline-offset: 3px; }
+html { scroll-padding-top: 90px; }
