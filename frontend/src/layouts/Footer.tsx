@@ -1,17 +1,18 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import Container from '@/components/shared/Container'
-import { company, services } from '@/config/company'
+import { company } from '@/config/company'
+import { serviceDetails } from '@/features/services/service-data'
 import { navigation } from '@/config/navigation'
 
 export default function Footer() {
   const { t } = useTranslation()
   return (
-    <footer className="bg-slate-950 text-slate-300">
+    <footer className="industrial-footer bg-slate-950 text-slate-300">
       <Container>
         <div className="grid gap-12 py-20 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="mb-4 inline-flex rounded-lg bg-white p-2"><img src={company.logo} alt={t("Hewad Imtiaz logo")} width={70} height={70} className="object-contain" /></div>
+            <div className="mb-4 inline-flex bg-white p-2"><img src={company.logo} alt={t("Hewad Imtiaz logo")} width={70} height={70} className="object-contain" /></div>
             <h2 className="font-bold text-white">{t(company.fullName)}</h2>
             <p className="mt-3 text-sm leading-6">{t("Construction and infrastructure services across Afghanistan since 2019.")}</p>
           </div>
@@ -21,7 +22,7 @@ export default function Footer() {
           </div>
           <div>
             <h2 className="mb-4 font-semibold text-white">{t("Our services")}</h2>
-            <ul className="space-y-3 text-sm">{services.map(service => <li key={service}>{t(service)}</li>)}</ul>
+            <ul className="space-y-3 text-sm">{serviceDetails.map(service => <li key={service.slug}><Link to={`/services/${service.slug}`} className="hover:text-orange-300">{t(service.title)}</Link></li>)}</ul>
           </div>
           <div>
             <h2 className="mb-4 font-semibold text-white">{t("Contact")}</h2>
