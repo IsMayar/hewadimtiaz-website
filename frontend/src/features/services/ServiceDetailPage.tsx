@@ -1,38 +1,22 @@
-import Process from '@/components/shared/Process'
-import { serviceScopes } from '@/config/editorial'
-import InquiryBanner from '@/components/shared/InquiryBanner'
-import Reveal from '@/components/shared/Reveal'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import PageHeader from '@/components/shared/PageHeader'
 import Container from '@/components/shared/Container'
+import Reveal from '@/components/shared/Reveal'
+import Process from '@/components/shared/Process'
+import DetailPanel from '@/components/shared/DetailPanel'
 import NotFoundPage from '@/pages/NotFoundPage'
 import { serviceDetails } from './service-data'
+import { serviceScopes } from '@/config/editorial'
+import { detailContent } from '@/config/detail-content'
 
 export default function ServiceDetailPage() {
   const { t } = useTranslation()
   const { slug } = useParams()
-  const service = serviceDetails.find(item => item.slug === slug)
-  if (!service) return <NotFoundPage />
-  return (
-    <>
-      <PageHeader title={t(service.title)} description={t(service.description)} parent={{ title: t('Services'), to: '/services' }} />
-      <Container>
-        <Reveal className="grid gap-8 pb-16 lg:grid-cols-[2fr_1fr]">
-          <section className="editorial-card p-8">
-            <h2 className="text-2xl font-bold">{t("Discuss your requirements")}</h2>
-            <p className="mt-4 leading-7 text-slate-600">{t("Share the following information to help our team understand your project.")}</p>
-            <ul className="mt-6 list-disc space-y-3 ps-5">{service.topics.map(topic => <li key={topic}>{t(topic)}</li>)}</ul>
-            <h3 className="mt-8 border-t pt-6 text-xl font-bold">{t("Illustrative scope")}</h3><ul className="mt-4 grid gap-3 sm:grid-cols-2">{serviceScopes[serviceDetails.indexOf(service)].map(scope => <li key={scope} className="rounded-lg bg-stone-100 p-4 text-sm">{t(scope)}</li>)}</ul><Link to={`/contact?service=${encodeURIComponent(service.title)}`} className="brand-button mt-8">{t("Contact our team")}</Link>
-          </section>
-          <aside className="rounded-xl bg-slate-50 p-6">
-            <h2 className="mb-4 font-bold">{t("Other services")}</h2>
-            <ul className="space-y-4">{serviceDetails.filter(item => item.slug !== slug).map(item => <li key={item.slug}><Link className="text-sm hover:underline" to={`/services/${item.slug}`}>{t(item.title)}</Link></li>)}</ul>
-          </aside>
-        </Reveal>
-      </Container>
-      <Process />
-      <InquiryBanner />
-    </>
-  )
+  const index = serviceDetails.findIndex(item => item.slug === slug)
+  if (index < 0) return <NotFoundPage />
+  const service = serviceDetails[index]
+  const detail = detailContent[index]
+  return <><PageHeader title={t(service.title)} description={t(service.description)} parent={{ title: t('Services'), to: '/services' }} /><Container><Reveal className="grid items-start gap-8 pb-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"><div className="space-y-6"><section className="rounded-2xl bg-slate-950 p-8 text-white sm:p-10"><p className="text-xs font-bold uppercase text-amber-300">{t('Service overview')}</p><h2 className="mt-4 text-3xl font-bold">{t(service.title)}</h2><p className="mt-4 leading-8 text-slate-200">{t(detail.overview)}</p><p className="mt-4 text-sm text-slate-300">{t('Illustrative planning guidance; availability and final scope must be confirmed with the company.')}</p></section><div className="grid gap-5 sm:grid-cols-2"><DetailPanel title="Illustrative scope" items={serviceScopes[index]} /><DetailPanel title="Typical deliverables" items={detail.deliverables} /></div><DetailPanel title="Planning considerations" items={detail.considerations} /><DetailPanel title="Discuss your requirements" items={service.topics} /></div><aside className="space-y-5 lg:sticky lg:top-36"><section className="rounded-2xl bg-amber-100 p-7"><h2 className="text-xl font-bold">{t('Discuss your project')}</h2><p className="mt-3 text-sm leading-7">{t('Share the following information to help our team understand your project.')}</p><Link to={`/contact?service=${encodeURIComponent(service.title)}`} className="dark-button mt-5 w-full">{t('Contact our team')} <ArrowRight size={16}/></Link></section><nav aria-label={t('Other services')} className="editorial-card p-5"><h2 className="mb-3 font-bold">{t('Other services')}</h2>{serviceDetails.filter(item=>item.slug!==slug).map(item=><Link key={item.slug} to={`/services/${item.slug}`} className="flex items-center justify-between gap-3 rounded-lg px-3 py-3 text-sm hover:bg-amber-50">{t(item.title)}<ArrowRight size={15}/></Link>)}</nav></aside></Reveal></Container><Process /></>
 }
