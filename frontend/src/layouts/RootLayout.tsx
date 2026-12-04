@@ -1,3 +1,4 @@
+import { ScrollRestoration } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Outlet } from 'react-router-dom'
 import Header from './Header'
@@ -13,6 +14,7 @@ export default function RootLayout() {
       <main id="main-content" className="flex-1"><Outlet /></main>
       <Footer />
       <WhatsAppButton />
+      <ScrollRestoration />
     </div>
   )
 }
