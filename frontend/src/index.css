@@ -134,10 +134,10 @@
     --foreground: #0f172a;
     --primary: #0f172a;
     --primary-foreground: #ffffff;
-    --ring: #b45309;
+    --ring: #795900;
   }
   body { margin: 0; }
-  a:focus-visible, button:focus-visible { outline: 2px solid #b45309; outline-offset: 4px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #795900; outline-offset: 4px; }
 }
 
 @layer components {
@@ -186,37 +186,39 @@ html[dir="rtl"] .lucide-arrow-right, html[dir="rtl"] .lucide-chevron-left, html[
 }
 
 
-/* Approved Hewad Imtiaz mockup design system */
+/* Hewad Imtiaz logo-inspired gold and charcoal design system */
 @theme {
-  --color-amber-50: #fff5ee;
-  --color-amber-100: #ffeadc;
-  --color-amber-300: #ffb583;
-  --color-amber-400: #f97316;
-  --color-amber-500: #e95b09;
-  --color-amber-600: #c94c06;
-  --color-amber-700: #b24108;
-  --color-amber-800: #9a3508;
-  --color-amber-900: #782b0b;
-  --color-slate-950: #111b24;
-  --color-slate-900: #202830;
+  --color-amber-50: #fffbea;
+  --color-amber-100: #fff2be;
+  --color-amber-200: #ffe99a;
+  --color-amber-300: #ffe36a;
+  --color-amber-400: #f5c518;
+  --color-amber-500: #e1b40d;
+  --color-amber-600: #d4a90a;
+  --color-amber-700: #795900;
+  --color-amber-800: #674900;
+  --color-amber-900: #513900;
+  --color-amber-950: #392800;
+  --color-slate-950: #17191c;
+  --color-slate-900: #25282b;
 }
-:root { --radius: .5rem; --brand-orange: #c94c06; --brand-charcoal: #202830; --foreground: #17202a; --ring: #c94c06; }
-.brand-button { background: var(--brand-orange); color: #fff; border-radius: .45rem; font-weight: 700; min-height: 44px; }
-.brand-button:hover { background: #a93d05; }
+:root { --radius: .5rem; --brand-gold: #f5c518; --brand-charcoal: #25282b; --foreground: #17202a; --ring: #795900; }
+.brand-button { background: var(--brand-gold); color: #17191c; border-radius: .45rem; font-weight: 700; min-height: 44px; }
+.brand-button:hover { background: #e0af09; }
 .dark-button { border-radius: .45rem; }
 .editorial-card { border-radius: .75rem; border-color: #e0e3e6; background: #f7f8f9; box-shadow: 0 2px 5px #17202a08; }
 .editorial-card:hover { box-shadow: 0 8px 20px #17202a12; }
 .editorial-section { padding-block: clamp(2.75rem,5vw,5rem); }
 .section-intro { margin-bottom: 1.75rem; }
 .section-intro h2 { font-size: clamp(1.9rem,3.5vw,3rem); font-weight: 800; line-height: 1.15; letter-spacing: -.035em; }
-.eyebrow { display: flex; align-items: center; gap: .6rem; color: #b24108; font-weight: 750; letter-spacing: .05em; }
-.eyebrow::before { content: ''; width: 26px; height: 3px; background: #e95b09; border-radius: 2px; flex-shrink: 0; }
+.eyebrow { display: flex; align-items: center; gap: .6rem; color: #795900; font-weight: 750; letter-spacing: .05em; }
+.eyebrow::before { content: ''; width: 26px; height: 3px; background: #e1b40d; border-radius: 2px; flex-shrink: 0; }
 .site-header { background: #fff; color: #17202a; border-bottom: 1px solid #e0e3e6; box-shadow: 0 2px 8px #17202a0a; }
 .site-nav-link { position: relative; white-space: nowrap; }
-.site-nav-link[aria-current="page"]::after { content: ''; position: absolute; inset-inline: .5rem; bottom: .2rem; height: 2px; background: #e95b09; }
+.site-nav-link[aria-current="page"]::after { content: ''; position: absolute; inset-inline: .5rem; bottom: .2rem; height: 2px; background: #e1b40d; }
 .home-hero { min-height: clamp(440px,55vw,620px); display: flex; align-items: center; padding-block: 4rem 5.5rem; }
 .home-display { font-size: clamp(2.5rem,5.5vw,5rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 850; text-transform: uppercase; }
-.home-display span { color: #ff812c; }
+.home-display span { color: #f5c518; }
 .page-display { font-size: clamp(2.1rem,4vw,3.5rem); line-height: 1.15; font-weight: 800; letter-spacing: -.035em; }
 .credential-strip { position: relative; z-index: 2; margin-top: -2.1rem; background: #f6f7f8; box-shadow: 0 8px 22px #17202a16; border-radius: .7rem; }
 .photo-card img { transition: transform .35s ease; }
