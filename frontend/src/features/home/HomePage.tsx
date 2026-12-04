@@ -1,82 +1,57 @@
-import Process from '@/components/shared/Process'
-import InquiryBanner from '@/components/shared/InquiryBanner'
-import Reveal from '@/components/shared/Reveal'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Building2, HardHat, Landmark, Route, Truck, Wrench } from 'lucide-react'
+import { ArrowRight, Building2, HardHat, Landmark, Route, Truck, Wrench, ShieldCheck, MapPin, Mail, Phone, CheckCircle2, Plus } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Container from '@/components/shared/Container'
 import SectionHeading from '@/components/shared/SectionHeading'
-import { company, gallery, services } from '@/config/company'
-
+import EditorialSection from '@/components/shared/EditorialSection'
+import InquiryBanner from '@/components/shared/InquiryBanner'
+import Process from '@/components/shared/Process'
+import { company, gallery } from '@/config/company'
 import { serviceDetails } from '@/features/services/service-data'
+import { faqs, proposedValues, serviceScopes, sampleProjects } from '@/config/editorial'
+import { registrations } from '@/config/registrations'
 
 const icons = [Route, Building2, HardHat, Wrench, Landmark, Truck]
-const credentials = [
-  { label: 'Established', value: '2019' },
-  { label: 'License number', value: company.license },
-  { label: 'TIN number', value: company.tin },
-  { label: 'UNGM number', value: company.ungm },
-]
+const valueIcons = [CheckCircle2, ShieldCheck, Mail]
+const photo = gallery[2]
 
 export default function HomePage() {
   const { t } = useTranslation()
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-slate-900 text-white">
-        <img src={gallery[2].src} srcSet={gallery[2].srcSet} sizes="100vw" decoding="async" alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r rtl:bg-gradient-to-l from-slate-950 via-slate-950/85 to-slate-950/35" />
+      <section className="relative isolate overflow-hidden bg-slate-950 text-white">
+        <div className="absolute inset-0 -z-20 opacity-60 lg:inset-s-[40%]">
+          <img src={photo.src} srcSet={photo.srcSet} sizes="(min-width: 1024px) 60vw, 100vw" alt="" fetchPriority="high" className="h-full w-full object-cover" />
+        </div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/25 rtl:bg-gradient-to-l" />
         <Container>
-          <div className="hero-enter max-w-3xl py-24 sm:py-32 lg:py-40">
-            <p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-amber-300">{t("Construction & infrastructure · Afghanistan")}</p>
-            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-7xl">{t("Building roads.")} <span className="text-amber-300">{t("Connecting communities.")}</span></h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-200">{t(company.fullName)} {t('provides civil engineering, road construction and infrastructure services across Afghanistan.')}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/contact" className="brand-button">{t("Discuss your project")} <ArrowRight size={18} /></Link>
-              <Link to="/services" className="inline-flex items-center rounded-md border border-white/60 px-5 py-3 font-semibold hover:bg-white/10">{t("Explore services")}</Link>
+          <div className="grid items-end gap-10 py-20 sm:py-28 lg:min-h-[580px] lg:grid-cols-[1.5fr_1fr] lg:py-24">
+            <div className="hero-enter max-w-3xl self-center">
+              <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-amber-300"><span className="size-2 rounded-full bg-amber-400" />{t('Construction & infrastructure · Afghanistan')}</div>
+              <h1 className="text-[clamp(2.6rem,5.5vw,5rem)] font-bold leading-[1.08] tracking-tight">{t('Building roads.')}<span className="mt-2 block text-amber-400">{t('Connecting communities.')}</span></h1>
+              <p className="mt-7 max-w-xl text-lg leading-8 text-slate-200">{t(company.fullName)} {t('provides civil engineering, road construction and infrastructure services across Afghanistan.')}</p>
+              <div className="mt-9 flex flex-wrap gap-3"><Link to="/contact" className="brand-button">{t('Discuss your project')}<ArrowRight size={18}/></Link><Link to="/projects" className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-white/40 px-6 text-sm font-bold hover:bg-white/10">{t('Explore our projects')}<ArrowRight size={16}/></Link></div>
+              <div className="mt-10 flex flex-wrap gap-5 text-sm text-slate-300"><span className="flex items-center gap-2"><MapPin size={17} className="text-amber-400"/>{t('Kabul, Afghanistan')}</span><span className="flex items-center gap-2"><ShieldCheck size={17} className="text-amber-400"/>{t('Established')} 2019</span></div>
             </div>
+            <Link to="/projects/khoshk-road" className="hero-enter group max-w-sm justify-self-end rounded-2xl border border-white/25 bg-slate-950/75 p-4 backdrop-blur-md hover:bg-slate-900">
+              <img src={gallery[3].src} srcSet={gallery[3].srcSet} sizes="360px" width={800} height={586} alt={t(gallery[3].alt)} className="aspect-[16/9] w-full rounded-xl object-cover"/>
+              <div className="flex items-center justify-between gap-4 px-2 pb-2 pt-4"><div><p className="text-xs font-semibold text-amber-300">{t('Published photograph')}</p><h2 className="mt-1 text-lg font-bold">{t(gallery[3].caption)}</h2></div><ArrowRight className="shrink-0 text-amber-400" size={22}/></div>
+            </Link>
           </div>
         </Container>
       </section>
-      <section aria-label={t("Company credentials")} className="border-b border-slate-200 bg-white">
-        <Container>
-          <dl className="grid grid-cols-2 gap-6 py-8 lg:grid-cols-4">
-            {credentials.map(item => <div key={item.label} className="border-s-2 border-amber-400 ps-4"><dt className="text-xs font-medium text-slate-600">{t(item.label)}</dt><dd className="mt-1 break-words text-xl font-bold text-slate-900 sm:text-2xl">{item.value}</dd></div>)}
-          </dl>
-        </Container>
-      </section>
-      <section className="py-16 sm:py-24">
-        <Container>
-          <Reveal className="grid items-center gap-12 lg:grid-cols-2">
-            <img src={gallery[0].src} srcSet={gallery[0].srcSet} sizes="(min-width: 1024px) 50vw, 100vw" decoding="async" alt={t(gallery[0].alt)} loading="lazy" width={gallery[0].width} height={gallery[0].height} className="aspect-[4/3] w-full rounded-xl object-cover" />
-            <div>
-              <SectionHeading eyebrow={t("About us")} title={t("Engineering infrastructure across Afghanistan")} description={t("Established on 1 January 2019, Hewad Imtiaz works in construction, road building and civil engineering.")} />
-              <div className="mb-6 border-s-4 border-amber-400 ps-4"><p className="font-semibold">{t(company.leader)}</p><p className="text-sm text-slate-600">{t("CEO & President")}</p></div>
-              <Link to="/about" className="inline-flex items-center gap-2 font-semibold text-amber-800 hover:underline">{t("Learn about our company")} <ArrowRight size={17} /></Link>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-      <section className="bg-slate-50 py-16 sm:py-24">
-        <Container>
-          <SectionHeading eyebrow={t("What we do")} title={t("Our services")} description={t("Explore our construction, engineering and infrastructure capabilities.")} />
-          <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, index) => {
-              const Icon = icons[index]
-              return <div key={service} className="editorial-card p-7"><div className="mb-5 inline-flex rounded-lg bg-amber-100 p-3 text-amber-900"><Icon aria-hidden="true" size={25} /></div><h3 className="text-xl font-bold">{t(service)}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{t(serviceDetails[index].description)}</p><Link to={`/services/${serviceDetails[index].slug}`} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-amber-800 hover:underline" aria-label={`${t("Explore services")}: ${t(service)}`}>{t("Learn more")} <ArrowRight size={15} /></Link></div>
-            })}
-          </Reveal>
-        </Container>
-      </section>
-      <section className="py-16 sm:py-24">
-        <Container>
-          <SectionHeading eyebrow={t("Our work")} title={t("Project gallery")} description={t("A selection of photographs from the company's existing project gallery.")} />
-          <div className="grid gap-5 md:grid-cols-3">
-            {[gallery[0], gallery[3], gallery[4]].map(photo => <figure key={photo.src} className="overflow-hidden rounded-xl border border-slate-200"><img src={photo.src} srcSet={photo.srcSet} sizes="(min-width: 768px) 33vw, 100vw" decoding="async" alt={t(photo.alt)} loading="lazy" width={photo.width} height={photo.height} className="aspect-[4/3] w-full object-cover" /><figcaption className="p-4 text-sm font-medium">{t('caption' in photo ? photo.caption : photo.alt)}</figcaption></figure>)}
-          </div>
-          <Link to="/gallery" className="mt-8 inline-flex items-center gap-2 font-semibold text-amber-800 hover:underline">{t("View all photographs")} <ArrowRight size={17} /></Link>
-        </Container>
-      </section>
+      <section className="border-b border-slate-200 bg-white" aria-label={t('Company credentials')}><Container><div className="grid grid-cols-2 gap-3 py-6 md:grid-cols-4"><Link to="/about" className="rounded-xl p-4 transition-colors hover:bg-stone-100"><p className="text-xs font-semibold text-slate-500">{t('Established')}</p><p className="mt-2 text-3xl font-bold text-slate-950">2019</p></Link>{registrations.map(record=><Link key={record.id} to={`/certifications/${record.id}`} className="group rounded-xl border-s border-slate-200 p-4 hover:bg-stone-100"><p className="text-xs font-semibold text-slate-500">{t(record.title)}</p><p className="mt-2 break-all text-xl font-bold sm:text-2xl" dir="ltr">{record.value}</p><span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-amber-800">{t('View details')}<ArrowRight size={13}/></span></Link>)}</div></Container></section>
+
+      <EditorialSection><div className="grid items-center gap-12 lg:grid-cols-2"><div className="relative grid grid-cols-5 gap-3"><img src={gallery[0].src} srcSet={gallery[0].srcSet} sizes="(min-width:1024px) 35vw, 70vw" alt={t(gallery[0].alt)} width={800} height={579} loading="lazy" className="col-span-4 aspect-[4/3] w-full rounded-2xl object-cover"/><img src={gallery[4].src} alt={t(gallery[4].alt)} width={800} height={586} loading="lazy" className="col-start-3 col-end-6 -mt-16 aspect-[4/3] w-full rounded-2xl border-4 border-white object-cover shadow-lg"/><div className="absolute bottom-4 start-0 rounded-xl bg-amber-400 p-5 text-slate-950"><p className="text-3xl font-bold">2019</p><p className="text-xs font-semibold">{t('Established')}</p></div></div><div><SectionHeading eyebrow={t('About us')} title={t('Engineering infrastructure across Afghanistan')} description={t('Established on 1 January 2019, Hewad Imtiaz works in construction, road building and civil engineering.')} /><p className="mb-6 leading-8 text-slate-600">{t('Our service areas bring together construction planning, civil works, infrastructure and equipment requirements for public and private projects.')}</p><div className="mb-7 grid gap-3 sm:grid-cols-2">{['Road Construction','Infrastructure Development','Civil Engineering Projects','Heavy Equipment Operations'].map(name=><span key={name} className="flex items-center gap-2 text-sm font-semibold"><CheckCircle2 size={17} className="shrink-0 text-amber-700"/>{t(name)}</span>)}</div><div className="mb-7 border-s-4 border-amber-400 ps-4"><p className="font-bold">{t(company.leader)}</p><p className="text-sm text-slate-600">{t('CEO & President')}</p></div><Link to="/about" className="dark-button">{t('Learn about our company')}<ArrowRight size={17}/></Link></div></div></EditorialSection>
+
+      <EditorialSection muted><div className="flex flex-wrap items-end justify-between gap-4"><SectionHeading eyebrow={t('What we do')} title={t('Our services')} description={t('Explore our construction, engineering and infrastructure capabilities.')}/><Link to="/services" className="mb-10 inline-flex items-center gap-2 text-sm font-bold text-amber-800">{t('Explore all services')}<ArrowRight size={17}/></Link></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{serviceDetails.map((service,index)=>{const Icon=icons[index];return <Link key={service.slug} to={`/services/${service.slug}`} className="editorial-card group flex flex-col p-7"><div className="mb-6 flex items-center justify-between"><span className="rounded-xl bg-amber-100 p-4 text-amber-800"><Icon size={27}/></span><span className="text-2xl font-bold text-slate-300">0{index+1}</span></div><h3 className="text-xl font-bold">{t(service.title)}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{t(service.description)}</p><ul className="my-5 flex-1 space-y-2 border-t pt-4 text-sm text-slate-600">{serviceScopes[index].map(scope=><li key={scope} className="flex gap-2"><span className="text-amber-700">•</span>{t(scope)}</li>)}</ul><span className="text-xs text-slate-500">{t('Illustrative scope')}</span><span className="mt-4 flex items-center justify-between font-semibold text-amber-800">{t('Learn more')}<ArrowRight size={17}/></span></Link>})}</div></EditorialSection>
+
+      <EditorialSection><div className="flex flex-wrap items-end justify-between gap-4"><SectionHeading eyebrow={t('Our work')} title={t('Explore our projects')} description={t('A selection of photographs from the company\'s existing project gallery.')}/><Link to="/projects" className="mb-10 inline-flex items-center gap-2 font-bold text-amber-800">{t('Projects')}<ArrowRight size={17}/></Link></div><div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]"><Link to="/projects/khoshk-road" className="group relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-2xl bg-slate-950 p-7 text-white"><img src={gallery[3].src} srcSet={gallery[3].srcSet} sizes="(min-width:1024px) 60vw,100vw" alt={t(gallery[3].alt)} loading="lazy" className="absolute inset-0 -z-20 size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"/><div className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950 via-slate-950/45 to-transparent"/><span className="mb-3 self-start rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-slate-950">{t('Published photograph')}</span><h3 className="text-3xl font-bold">{t(gallery[3].caption)}</h3><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold">{t('View project')}<ArrowRight size={16}/></span></Link><div className="grid gap-4">{[gallery[1],gallery[4]].map(item=><Link key={item.src} to="/gallery" className="editorial-card grid grid-cols-[1fr_1.25fr] items-center gap-4 overflow-hidden p-3"><img src={item.src} alt={t(item.alt)} width={item.width} height={item.height} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover"/><div className="p-2"><p className="text-xs font-bold text-amber-800">{t('Gallery')}</p><h3 className="mt-2 font-bold">{t(item.alt)}</h3><span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-amber-800">{t('View photographs')}<ArrowRight size={14}/></span></div></Link>)}</div></div><div className="mt-12"><h3 className="text-2xl font-bold">{t('Explore potential project types')}</h3><p className="mt-2 text-sm text-slate-600">{t('Illustrative examples only. These are not completed or contracted company projects.')}</p><div className="mt-6 grid gap-4 md:grid-cols-3">{sampleProjects.map(project=><Link key={project.id} to={`/projects/${project.id}`} className="editorial-card p-6"><p className="text-xs font-semibold text-amber-800">{t('Illustrative example')}</p><h4 className="mt-3 text-lg font-bold">{t(project.title)}</h4><p className="mt-3 text-sm leading-7 text-slate-600">{t(project.description)}</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber-800">{t('View project')}<ArrowRight size={15}/></span></Link>)}</div></div></EditorialSection>
+
+      <section className="bg-slate-950 py-16 text-white md:py-24"><Container><div className="grid items-start gap-10 lg:grid-cols-[1fr_1.5fr]"><div><p className="text-xs font-bold uppercase text-amber-300">{t('Proposed company values')}</p><h2 className="mt-4 text-3xl font-bold md:text-5xl">{t('A focus on responsible construction')}</h2><p className="mt-5 leading-7 text-slate-300">{t('Illustrative principles for company review.')}</p><Link to="/about" className="brand-button mt-7">{t('About us')}<ArrowRight size={16}/></Link></div><div className="grid gap-4">{proposedValues.map(([title,description],index)=>{const Icon=valueIcons[index];return <article key={title} className="flex items-start gap-5 rounded-2xl border border-white/15 bg-white/5 p-6"><Icon className="shrink-0 text-amber-400" size={28}/><div><h3 className="text-xl font-bold">{t(title)}</h3><p className="mt-2 text-sm leading-7 text-slate-300">{t(description)}</p></div></article>})}</div></div></Container></section>
       <Process />
+      <EditorialSection><div className="grid gap-10 lg:grid-cols-[1fr_1.5fr]"><div><SectionHeading eyebrow={t('Contact our team')} title={t('Frequently asked questions')} description={t('Find helpful information before starting a project inquiry.')}/><Link to="/contact" className="dark-button">{t('Contact us')}<ArrowRight size={16}/></Link></div><div className="space-y-3">{faqs.map(([question,answer])=><details key={question} className="group rounded-xl border border-slate-200 bg-white p-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{t(question)}<Plus size={18} className="shrink-0 text-amber-800 group-open:rotate-45 motion-safe:transition-transform"/></summary><p className="mt-4 border-t pt-4 text-sm leading-7 text-slate-600">{t(answer)}</p></details>)}</div></div></EditorialSection>
+      <section className="bg-stone-100 py-12"><Container><div className="grid gap-4 sm:grid-cols-3"><a href={`tel:${company.phone}`} className="editorial-card flex items-center gap-4 p-5"><Phone className="shrink-0 text-amber-700"/><div><p className="text-xs font-bold text-slate-500">{t('Contact us')}</p><bdi className="mt-1 block text-sm font-bold">{company.phoneDisplay}</bdi></div></a><a href={`mailto:${company.email}`} className="editorial-card flex items-center gap-4 p-5"><Mail className="shrink-0 text-amber-700"/><div className="min-w-0"><p className="text-xs font-bold text-slate-500">{t('Email address')}</p><bdi className="mt-1 block break-all text-sm font-bold">{company.email}</bdi></div></a><Link to="/contact" className="editorial-card flex items-center gap-4 p-5"><MapPin className="shrink-0 text-amber-700"/><div><p className="text-xs font-bold text-slate-500">{t('Our office')}</p><p className="mt-1 text-sm font-bold">{t('Kabul, Afghanistan')}</p></div></Link></div></Container></section>
       <InquiryBanner />
     </>
   )
