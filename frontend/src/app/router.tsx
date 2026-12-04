@@ -1,3 +1,4 @@
+import CompanyProfilePage from '@/features/about/CompanyProfilePage'
 import RegistrationDetailPage from '@/features/certifications/RegistrationDetailPage'
 import { createBrowserRouter } from 'react-router-dom'
 import RootLayout from '@/layouts/RootLayout'
@@ -19,6 +20,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'about', element: <AboutPage /> },
+      { path: 'company-profile', element: <CompanyProfilePage /> },
       { path: 'services', element: <ServicesPage /> },
       { path: 'services/:slug', element: <ServiceDetailPage /> },
       { path: 'projects', element: <ProjectsPage /> },
